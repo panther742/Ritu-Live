@@ -1,0 +1,132 @@
+/**
+ * RITU AI — Floating Webpage Widget Styles (Encapsulated in Shadow DOM)
+ */
+
+:host {
+  all: initial;
+  z-index: 2147483647;
+}
+
+.ritu-extension-wrapper {
+  position: fixed;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+/* Floating Trigger Icon */
+.ritu-float-trigger {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  z-index: 2147483647;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 78, 0, 0.3);
+}
+
+.ritu-float-trigger:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 24px rgba(255, 78, 0, 0.45), 0 0 0 1.5px rgba(255, 78, 0, 0.6);
+}
+
+.ritu-float-trigger:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.ritu-trigger-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #201a18, #0e0d0d);
+  border: 1.5px solid rgba(255, 120, 60, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ritu-avatar-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 78, 0, 0.35) 0%, rgba(255, 78, 0, 0) 70%);
+  animation: ritu-breathe 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes ritu-breathe {
+  0% { transform: scale(0.85); opacity: 0.4; }
+  100% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.ritu-logo-icon {
+  width: 22px;
+  height: 22px;
+  color: #ff5500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 6px rgba(255, 78, 0, 0.6));
+}
+
+.ritu-logo-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ritu-badge-online {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  background: #10b981;
+  border: 2px solid #0e0d0d;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #10b981;
+  z-index: 3;
+}
+
+/* Floating Selection Tooltip */
+.ritu-selection-tooltip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #18181b;
+  color: #ffffff;
+  border: 1px solid rgba(255, 78, 0, 0.4);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 78, 0, 0.25);
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  z-index: 2147483647;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.ritu-selection-tooltip:hover {
+  background: #27272a;
+  border-color: #ff5500;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 78, 0, 0.4);
+}
+
+.ritu-selection-tooltip svg {
+  width: 14px;
+  height: 14px;
+  color: #ff5500;
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ritu AI Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <div class="avatar-dot"></div>
+        <div>
+          <h2>Ritu AI</h2>
+          <span class="sub">All-In-One Web Companion</span>
+        </div>
+      </div>
+      <span class="badge" id="status-indicator">Connected</span>
+    </header>
+
+    <!-- Quick Action Grid -->
+    <div class="action-grid">
+      <button class="grid-btn" id="btn-summarize-current">
+        <span class="btn-icon">📄</span>
+        <span class="btn-text">Summarize Tab</span>
+      </button>
+      <button class="grid-btn" id="btn-open-sidepanel">
+        <span class="btn-icon">🤖</span>
+        <span class="btn-text">Open Side Panel</span>
+      </button>
+      <button class="grid-btn" id="btn-deep-research">
+        <span class="btn-icon">🔍</span>
+        <span class="btn-text">Deep Research</span>
+      </button>
+      <button class="grid-btn" id="btn-open-app">
+        <span class="btn-icon">🎙️</span>
+        <span class="btn-text">Launch Voice App</span>
+      </button>
+    </div>
+
+    <!-- Preferences -->
+    <div class="section-title">Preferences</div>
+    <div class="pref-list">
+      <div class="pref-item">
+        <div class="pref-label">
+          <span>Floating Ritu Button</span>
+          <small>Show circular icon on webpages</small>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-float-btn" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="pref-item">
+        <div class="pref-label">
+          <span>Selection Tooltip</span>
+          <small>Show "Ask Ritu" on text highlight</small>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-selection-tip" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="pref-item">
+        <div class="pref-label">
+          <span>Preferred Language</span>
+          <small>Ritu's primary conversational style</small>
+        </div>
+        <select id="select-language" class="select-box">
+          <option value="hinglish">Hinglish (Default)</option>
+          <option value="hindi">Hindi (हिंदी)</option>
+          <option value="gujarati">Gujarati (ગુજરાતી)</option>
+          <option value="english">English</option>
+        </select>
+      </div>
+
+      <div class="pref-item">
+        <div class="pref-label">
+          <span>Ritu Backend URL</span>
+          <small>Live API server connection</small>
+        </div>
+        <input type="text" id="input-server-url" class="input-box" value="http://localhost:3000" placeholder="http://localhost:3000">
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <span>Persistent Memory Sync: <strong>Active</strong></span>
+      <button id="btn-save-settings" class="save-btn">Save Settings</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

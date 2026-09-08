@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ritu AI Assistant</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="sidepanel-app">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="ritu-avatar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+            <circle cx="12" cy="12" r="3" fill="#FF4E00" stroke="none"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">
+            <span>Ritu</span>
+            <span class="version-tag">AI</span>
+          </div>
+          <span class="brand-subtitle">AI Assistant</span>
+        </div>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="mode-toggle-group">
+        <button class="mode-btn active" id="btn-mode-chat" title="Fast Conversational AI">
+          <span>Chat</span>
+        </button>
+        <button class="mode-btn" id="btn-mode-research" title="Deep Multi-Source Research">
+          <span>Research</span>
+        </button>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-controls">
+        <button class="icon-btn" id="btn-new-chat" title="New Chat (+)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-toggle-history" title="Chat History">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 14 14"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-toggle-settings" title="Settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Context Attachment Bar -->
+    <div class="context-bar" id="context-bar" style="display: none;">
+      <div class="context-pill" id="context-pill">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+        <span class="context-text" id="context-text">Current Page Context</span>
+        <button class="context-remove" id="btn-remove-context" title="Detach context">×</button>
+      </div>
+    </div>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-container" id="chat-container">
+      <div class="chat-messages" id="chat-messages">
+        <!-- Welcome Screen when chat is fresh -->
+        <div class="welcome-card" id="welcome-screen">
+          <div class="welcome-avatar-wrap">
+            <div class="welcome-avatar-glow"></div>
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FF4E00" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+              <circle cx="12" cy="12" r="3" fill="#FF4E00" stroke="none"/>
+            </svg>
+          </div>
+          <h3>Namaste! Main Ritu hoon 🙏</h3>
+          <p class="welcome-desc">Aapki personal intelligent browser assistant. Is webpage par research, summary, code ya kisi bhi topic par chat karein.</p>
+          
+          <div class="suggestion-grid">
+            <button class="suggestion-chip" data-prompt="Is webpage ka crisp summary aur key insights do.">
+              <span class="chip-icon">📄</span>
+              <span class="chip-label">Summarize this page</span>
+            </button>
+            <button class="suggestion-chip" data-prompt="Is page ke 5 main key points simple Hinglish me samjhao.">
+              <span class="chip-icon">💡</span>
+              <span class="chip-label">5 Key Takeaways</span>
+            </button>
+            <button class="suggestion-chip" data-prompt="Is topic par deep research karke clear comparison aur findings batao.">
+              <span class="chip-icon">🔬</span>
+              <span class="chip-label">Deep Research topic</span>
+            </button>
+            <button class="suggestion-chip" data-prompt="Ek clean Python script banao jo web data parse kare.">
+              <span class="chip-icon">💻</span>
+              <span class="chip-label">Coding & Tech help</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Chat History Slide-Over Drawer -->
+    <div class="drawer-overlay" id="history-drawer" style="display: none;">
+      <div class="drawer-content">
+        <div class="drawer-header">
+          <h3>Chat History</h3>
+          <button class="icon-btn" id="btn-close-history">✕</button>
+        </div>
+        <div class="drawer-body" id="history-list">
+          <div class="empty-history">No saved conversations yet.</div>
+        </div>
+        <div class="drawer-footer">
+          <button class="btn-clear-history" id="btn-clear-history">Clear History</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Slide-Over Drawer -->
+    <div class="drawer-overlay" id="settings-drawer" style="display: none;">
+      <div class="drawer-content">
+        <div class="drawer-header">
+          <h3>Ritu Extension Settings</h3>
+          <button class="icon-btn" id="btn-close-settings">✕</button>
+        </div>
+        <div class="drawer-body settings-body">
+          <div class="setting-item">
+            <label>Preferred Language</label>
+            <select id="setting-language">
+              <option value="hinglish">Hinglish (Natural Indian Mix)</option>
+              <option value="hindi">Hindi (हिंदी)</option>
+              <option value="english">English</option>
+              <option value="gujarati">Gujarati (ગુજરાતી)</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <label>Global Shortcut</label>
+            <div class="shortcut-box">
+              <span class="kbd">Ctrl</span> + <span class="kbd">M</span>
+              <small class="shortcut-hint">Opens or toggles Ritu Side Panel</small>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label>Floating Webpage Icon</label>
+            <div class="toggle-row">
+              <span>Show floating Ritu button on websites</span>
+              <input type="checkbox" id="setting-float-btn" checked>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label>Automatic Webpage Context</label>
+            <div class="toggle-row">
+              <span>Attach active tab context on question</span>
+              <input type="checkbox" id="setting-auto-context" checked>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label>Backend Server URL</label>
+            <input type="text" id="setting-server-url" value="http://localhost:3000" placeholder="http://localhost:3000">
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <button class="btn-save-settings" id="btn-save-settings">Save Preferences</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Input Composer -->
+    <footer class="app-footer">
+      <div class="composer-container">
+        <!-- Quick Action Bar -->
+        <div class="quick-action-bar">
+          <button class="action-tag" id="btn-attach-page">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Current Page</span>
+          </button>
+          <button class="action-tag" id="btn-quick-summarize">
+            <span>📄 Summarize</span>
+          </button>
+          <button class="action-tag" id="btn-quick-research">
+            <span>🔬 Research</span>
+          </button>
+        </div>
+
+        <div class="composer-box">
+          <textarea 
+            id="chat-input" 
+            placeholder="Ask Ritu anything or press Ctrl+M..." 
+            rows="1"
+            autofocus></textarea>
+          <div class="composer-actions">
+            <button class="send-btn" id="btn-send-message" title="Send (Enter)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
