@@ -1,6 +1,6 @@
 {
-  "name": "Ritu - Voice AI & Windows Desktop Assistant",
-  "description": "Natural real-time voice-to-voice AI assistant with persistent memory and native Windows desktop automation",
+  "name": "Panther — Mobile AI Assistant",
+  "description": "Panther is a mobile-first AI assistant app with voice + text controls, reminders, timers, notes, weather, math, web search and app shortcuts.",
   "requestFramePermissions": [
     "microphone"
   ],

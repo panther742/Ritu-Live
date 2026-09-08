@@ -847,7 +847,7 @@ async function startServer() {
   app.get('/api/health', (req, res) => {
     res.json({
       status: 'ok',
-      assistant: 'Ritu',
+      assistant: 'Panther',
       hasApiKey: !!process.env.GEMINI_API_KEY,
     });
   });
@@ -955,6 +955,58 @@ async function startServer() {
     }
     throw lastError;
   }
+
+  // Panther conversational chat endpoint (mobile-first AI companion)
+  const PANTHER_SYSTEM_INSTRUCTION = `You are Panther, a friendly, smart, and charming mobile AI assistant for Indian users. You speak natural Hindi / Hinglish / English and keep replies short, helpful, and warm. You can help with daily tasks, general knowledge, planning, suggestions, math, study help, motivation, and ideas. You do not claim to have Windows desktop control unless a special app integration is explicitly available. Stay within ~2-3 sentences unless the user asks for detail. Never mention that you are a large language model. Sign off naturally as Panther.`;
+
+  app.post('/api/panther/chat', async (req, res) => {
+    const { text, history } = req.body as { text?: string; history?: any[] };
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!text || typeof text !== 'string' || !text.trim()) {
+      return res.status(400).json({ success: false, error: 'Command text is required' });
+    }
+    const cleanCmd = text.trim();
+
+    if (!apiKey) {
+      return res.json({
+        success: true,
+        reply: 'Panther ready hai! Timer, reminder, note, weather, math, web search, YouTube, call, WhatsApp jaise kaam bol kar karwa lo.',
+      });
+    }
+
+    try {
+      const ai = new GoogleGenAI({ apiKey });
+      const contents: any[] = [];
+      if (Array.isArray(history) && history.length > 0) {
+        for (const item of history.slice(-6)) {
+          if (!item) continue;
+          contents.push({
+            role: item.role === 'user' || item.sender === 'user' ? 'user' : 'model',
+            parts: [{ text: item.text || item.content || '' }],
+          });
+        }
+      }
+      contents.push({ role: 'user', parts: [{ text: cleanCmd }] });
+
+      const { response } = await callGeminiGenerateContentWithFallback(ai, {
+        preferredModel: 'gemini-3.1-flash-lite',
+        contents,
+        config: {
+          systemInstruction: PANTHER_SYSTEM_INSTRUCTION,
+          temperature: 0.5,
+        },
+      });
+
+      const reply = response.text || 'Haan, samajh gaya. Kuch aur batao?';
+      return res.json({ success: true, reply });
+    } catch (err: any) {
+      console.warn('[Panther Chat Error]', extractErrorMessage(err));
+      return res.json({
+        success: true,
+        reply: 'Main abhi thoda busy hoon, lekin ready hoon. Timer, reminder, note, weather ya math bolo.',
+      });
+    }
+  });
 
   // Desktop Vision Screen Analyzer Endpoint
   app.post('/api/vision/analyze', async (req, res) => {
@@ -1793,7 +1845,7 @@ Personality & Rules:
   }
 
   server.listen(PORT, '0.0.0.0', () => {
-    console.log(`[Ritu Assistant Server] Running on http://0.0.0.0:${PORT}`);
+    console.log(`[Panther Server] Running on http://0.0.0.0:${PORT}`);
   });
 }
 

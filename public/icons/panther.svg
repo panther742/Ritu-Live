@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0b12"/>
+      <stop offset="100%" stop-color="#16162a"/>
+    </linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="172" fill="none" stroke="url(#f)" stroke-width="8" opacity="0.9"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="url(#f)" stroke-width="2" opacity="0.45"/>
+  <path d="M139 204c31-1 50-13 88-13 40 0 67 15 99 13 15-1 27-13 37-33 4 27-2 51-13 72l-4 7c10 22 11 43 6 64l2 10 10-10c-1 25-9 49-24 70l-5 7 13-10c-6 31-44 62-80 64-25 1-48-13-65-31-17 19-47 38-80 28 23-11 38-29 45-51-6 4-12 7-19 6 25-15 39-34 47-58l-4-7c-11-16-17-31-18-48l5 6-8-12c-13-22-21-48-65-50 14-8 30-12 49-9z" fill="url(#f)"/>
+  <circle cx="198" cy="231" r="10" fill="#0b0b12"/>
+  <circle cx="314" cy="231" r="10" fill="#0b0b12"/>
+  <path d="M222 278c10 8 20 10 34 10 14 0 24-2 34-10" fill="none" stroke="#0b0b12" stroke-width="9" stroke-linecap="round"/>
+  <text x="256" y="438" text-anchor="middle" font-family="'Trebuchet MS', system-ui, sans-serif" font-size="44" font-weight="800" fill="#e2e8f0" letter-spacing="10">PANTHER</text>
+</svg>

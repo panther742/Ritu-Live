@@ -1,5 +1,5 @@
 {
-  "name": "react-example",
+  "name": "panther-mobile-assistant",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -37,5 +37,6 @@
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.3"
-  }
+  },
+  "description": "Panther \u2014 mobile-first AI assistant app with voice, chat, reminders, timers, notes, weather and web tools."
 }

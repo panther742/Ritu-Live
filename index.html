@@ -2,15 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ritu - Voice AI &amp; Windows Desktop Assistant</title>
-    <meta name="description" content="Natural real-time voice-to-voice AI assistant with persistent memory and native Windows desktop automation" />
-    <meta property="og:title" content="Ritu - Voice AI &amp; Windows Desktop Assistant" />
-    <meta property="og:description" content="Natural real-time voice-to-voice AI assistant with persistent memory and native Windows desktop automation" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#06060a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Panther" />
+    <meta name="description" content="Panther — your mobile AI companion. Voice + text assistant with reminders, notes, timers, weather, web power and more." />
+    <link rel="manifest" href="/panther-manifest.webmanifest" />
+    <link rel="icon" href="/icons/panther.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/panther-192.png" />
+    <title>Panther — Your AI Assistant</title>
+    <script>
+      // Register the Panther service worker for offline + installable PWA support.
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/panther-sw.js').catch(() => {});
+        });
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/panther/main.tsx"></script>
   </body>
 </html>
-

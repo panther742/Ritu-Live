@@ -1,0 +1,32 @@
+{
+  "name": "Panther — Your AI Assistant",
+  "short_name": "Panther",
+  "description": "Panther is your mobile AI companion: voice + text assistant with reminders, notes, timers, weather, web power and more.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06060a",
+  "theme_color": "#06060a",
+  "categories": ["productivity", "utilities", "assistant"],
+  "icons": [
+    {
+      "src": "/icons/panther-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/panther-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/panther.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
